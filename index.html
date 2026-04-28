@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telecom UX Observability Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; transition: background-color 0.5s ease, color 0.5s ease; }
+        .modal-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; display: none; }
+        body.modal-open .modal-overlay { opacity: 1; pointer-events: auto; display: flex; }
+        .card-hover { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="bg-white text-black dark:bg-zinc-950 dark:text-zinc-50 transition-colors duration-500">
+    <nav class="sticky top-0 z-50 px-6 md:px-12 py-5 md:py-8 transition-all border-b backdrop-blur-xl bg-white/80 border-zinc-50 shadow-sm shadow-zinc-200/20 dark:bg-zinc-950/80 dark:border-zinc-900 dark:shadow-xl dark:shadow-black/10">
+        <div class="max-w-[1600px] mx-auto w-full flex justify-between items-center">
+            <a href="https://www.linkedin.com/in/nontandesign/" target="_blank" class="flex items-center gap-3 group transition-transform active:scale-95 translate-y-[2px]">
+                 <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-black uppercase tracking-[0.2em] leading-none dark:text-zinc-100 text-zinc-950">Telco UX</span>
+                    <div class="h-3 w-[1px] bg-neutral-200 dark:bg-zinc-800"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[9px] font-black uppercase tracking-[0.1em] text-neutral-400 dark:text-zinc-600">By</span>
+                        
+<svg style="height: 18px; width: auto;" viewBox="0 0 122 189" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
+  <path d="M2.92321 1.25078H11.9973L30.354 27.9341L48.7108 1.25078H57.7848V55.2427H46.7291V23.2436L30.354 47.1127L13.8747 23.2436V55.2427H2.92321V1.25078Z" fill="#18906C"/>
+  <path d="M93.5262 0C109.275 0 122 12.7163 122 28.351C122 43.9857 109.275 56.5977 93.5262 56.5977C77.777 56.5977 65.0524 43.9857 65.0524 28.351C65.0524 12.7163 77.777 0 93.5262 0ZM93.5262 10.6316C83.722 10.6316 75.7953 18.5532 75.7953 28.351C75.7953 38.0445 83.722 45.9661 93.5262 45.9661C103.33 45.9661 111.257 38.0445 111.257 28.351C111.257 18.5532 103.33 10.6316 93.5262 10.6316Z" fill="#18906C"/>
+  <path d="M28.4738 66.2011C44.2231 66.2011 56.9476 78.9174 56.9476 94.5521C56.9476 110.187 44.2231 122.799 28.4738 122.799C12.7246 122.799 0 110.187 0 94.5521C0 78.9174 12.7246 66.2011 28.4738 66.2011ZM28.4738 76.8327C18.6696 76.8327 10.7429 84.7543 10.7429 94.5521C10.7429 104.246 18.6696 112.167 28.4738 112.167C38.278 112.167 46.2047 104.246 46.2047 94.5521C46.2047 84.7543 38.278 76.8327 28.4738 76.8327Z" fill="#18906C"/>
+  <path d="M90.5036 66.2011C106.253 66.2011 118.977 78.9174 118.977 94.5521C118.977 110.187 106.253 122.799 90.5036 122.799C74.7543 122.799 62.0298 110.187 62.0298 94.5521C62.0298 78.9174 74.7543 66.2011 90.5036 66.2011ZM90.5036 76.8327C80.6994 76.8327 72.7726 84.7543 72.7726 94.5521C72.7726 104.246 80.6994 112.167 90.5036 112.167C100.308 112.167 108.235 104.246 108.235 94.5521C108.235 84.7543 100.308 76.8327 90.5036 76.8327Z" fill="#18906C"/>
+  <path d="M28.4738 132.402C44.2231 132.402 56.9476 145.118 56.9476 160.753C56.9476 176.388 44.2231 189 28.4738 189C12.7246 189 0 176.388 0 160.753C0 145.118 12.7246 132.402 28.4738 132.402ZM28.4738 143.034C18.6696 143.034 10.7429 150.955 10.7429 160.753C10.7429 170.447 18.6696 178.368 28.4738 178.368C38.278 178.368 46.2047 170.447 46.2047 160.753C46.2047 150.955 38.278 143.034 28.4738 143.034Z" fill="#18906C"/>
+  <path d="M67.1649 176.701C70.6068 176.701 73.3186 179.515 73.3186 182.85C73.3186 186.29 70.6068 189 67.1649 189C63.8273 189 61.1155 186.29 61.1155 182.85C61.1155 179.515 63.8273 176.701 67.1649 176.701Z" fill="#18906C"/>
+</svg>
+                    </div>
+                </div>
+            </a>
+            <button id="theme-toggle" class="flex items-center gap-2 px-2 py-1 transition-all text-zinc-900 dark:text-zinc-100">
+                <svg id="sun-icon" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <svg id="moon-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                <span id="theme-label" class="text-[10px] uppercase tracking-[0.2em] font-black opacity-40">Light</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="border-b border-zinc-50 dark:border-zinc-900 overflow-hidden">
+        <img 
+            src="https://mooooai.github.io/portfolio-assets/magnific_use-the-selected-trained-_2885203175.png" 
+            alt="Telecom UX Framework" 
+            class="w-full h-[40vh] object-cover md:hidden"
+        >
+        <div class="max-w-7xl mx-auto px-6 pt-24 pb-24 md:px-12 md:pt-32 md:pb-40">
+            <div class="flex items-center">
+                <span class="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-300 dark:text-zinc-600">UX Decision Framework</span>
+            </div>
+            <h1 class="text-4xl md:text-9xl font-medium tracking-tighter leading-[0.9] md:leading-[0.8] text-balance text-left my-8 md:my-12">Telecom <br class="hidden md:block" /> Observability</h1>
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16">
+                <p class="text-xl md:text-3xl text-zinc-500 dark:text-zinc-400 leading-snug font-light">
+                    A unified consolidation of the <span class="text-black dark:text-zinc-100 font-normal underline decoration-zinc-500/20 underline-offset-8">critical metrics</span> every telecom application needs to enhance experience and measure business impact.
+                </p>
+                <p class="text-lg md:text-xl text-zinc-400 dark:text-zinc-500 leading-relaxed font-light mt-2 md:mt-4">
+                    By bridging technical telemetry with human value, this framework provides the data-driven insights essential to refine UX performance and ensure technical excellence translates into real-world success.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Strategy Bridge -->
+    <section class="max-w-7xl mx-auto px-6 pt-24 pb-12 md:py-40 border-t border-zinc-100 dark:border-zinc-900">
+        <div class="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
+            <div class="space-y-8 lg:sticky lg:top-32">
+                <h2 class="text-[10px] font-black uppercase tracking-[0.4em] border-l-2 pl-6 text-zinc-950 border-zinc-100 dark:border-zinc-800 dark:text-zinc-100">The Strategic Goal</h2>
+                <p class="text-4xl md:text-6xl font-medium tracking-tight leading-[1.1]">Measuring the core pillars of product health.</p>
+            </div>
+            <div class="space-y-12 md:space-y-16">
+                <div class="flex gap-6 md:gap-8 items-start border-b border-zinc-100 dark:border-zinc-900 pb-12 group transition-colors">
+                    <span class="text-4xl md:text-5xl font-mono text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors">01</span>
+                    <p class="text-xl md:text-2xl text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors pt-2 font-light leading-snug">Can users successfully complete their intended tasks?</p>
+                </div>
+                <div class="flex gap-6 md:gap-8 items-start border-b border-zinc-100 dark:border-zinc-900 pb-12 group transition-colors">
+                    <span class="text-4xl md:text-5xl font-mono text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors">02</span>
+                    <p class="text-xl md:text-2xl text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors pt-2 font-light leading-snug">Is the experience fast, smooth, and free of frustration?</p>
+                </div>
+                <div class="flex gap-6 md:gap-8 items-start border-b border-zinc-100 dark:border-zinc-900 pb-12 group transition-colors">
+                    <span class="text-4xl md:text-5xl font-mono text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors">03</span>
+                    <p class="text-xl md:text-2xl text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 transition-colors pt-2 font-light leading-snug">Do technical issues negatively impact revenue or user trust?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 md:px-12 pt-12 pb-32 md:py-60 space-y-48 md:space-y-72">
+        
+            <section class="space-y-12 md:space-y-24">
+                <div class="max-w-5xl">
+                    <div class="flex items-center gap-4 mb-6 md:mb-8">
+                        <div class="w-2 h-2 rounded-full bg-black dark:bg-zinc-100"></div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-300 dark:text-zinc-700">Health Overview</h2>
+                    </div>
+                    <h2 class="text-3xl md:text-7xl font-medium tracking-tighter leading-[1] md:leading-[0.95]">General System Health & Engagement</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('crash-rate')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Crash Rate</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">How often the app closes unexpectedly while users are using it.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('error-rate')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Error Rate</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">The percentage of user actions that fail (e.g., taps that return an error).</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('avg-load-time')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Average Load Time</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">How long screens usually take to load content after a user opens them.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('availability')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Availability</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">How often the app is accessible without outages.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('dau-mau')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">DAU / MAU</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Daily active users compared with monthly active users.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                </div>
+            </section>
+        
+            <section class="space-y-12 md:space-y-24">
+                <div class="max-w-5xl">
+                    <div class="flex items-center gap-4 mb-6 md:mb-8">
+                        <div class="w-2 h-2 rounded-full bg-black dark:bg-zinc-100"></div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-300 dark:text-zinc-700">UX Performance</h2>
+                    </div>
+                    <h2 class="text-3xl md:text-7xl font-medium tracking-tighter leading-[1] md:leading-[0.95]">Measures how smooth and responsive the app feels during real usage.</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('screen-load-p90')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Screen Load Time</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Load time experienced by the slowest 10% of users (a realistic worst case).</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('rage-clicks')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Rage Clicks</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Repeated tapping because the screen feels unresponsive or unclear.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('frozen-screens')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Frozen Screens</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Screens that stop responding for a noticeable period.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('anr-hangs')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">ANR (Android) App Hang</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Events where the app stops responding and the system shows a warning.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                </div>
+            </section>
+        
+            <section class="space-y-12 md:space-y-24">
+                <div class="max-w-5xl">
+                    <div class="flex items-center gap-4 mb-6 md:mb-8">
+                        <div class="w-2 h-2 rounded-full bg-black dark:bg-zinc-100"></div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-300 dark:text-zinc-700">Errors & Failures</h2>
+                    </div>
+                    <h2 class="text-3xl md:text-7xl font-medium tracking-tighter leading-[1] md:leading-[0.95]">Shows where user actions fail and what type of failure occurred.</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('api-errors')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">API Errors</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Failures when the app requests data or actions from backend services.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('payment-failures')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Payment Failures</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Transactions that do not complete successfully (declines, timeouts, errors).</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('eligibility-errors')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Eligibility Errors</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Failures during eligibility checks (rule checks, missing data, service errors).</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('device-os-errors')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Device / OS Errors</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Problems affecting specific phones, OS versions, or app versions.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                </div>
+            </section>
+        
+            <section class="space-y-12 md:space-y-24">
+                <div class="max-w-5xl">
+                    <div class="flex items-center gap-4 mb-6 md:mb-8">
+                        <div class="w-2 h-2 rounded-full bg-black dark:bg-zinc-100"></div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-300 dark:text-zinc-700">Business Impact</h2>
+                    </div>
+                    <h2 class="text-3xl md:text-7xl font-medium tracking-tighter leading-[1] md:leading-[0.95]">Connects experience and technical issues to measurable business outcomes.</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('revenue-at-risk')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Revenue at Risk</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Estimated money lost due to failed purchases or blocked journeys.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('conversion-loss')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Conversion Loss</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Drop in successful completions compared to normal periods.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('high-value-user-impact')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">High-Value User Impact</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">How often high-value customers are affected by errors or slowness.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('attach-rate')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Attach Rate</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">How often users add extras, bundles, or OTT subscriptions.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                </div>
+            </section>
+        
+            <section class="space-y-12 md:space-y-24">
+                <div class="max-w-5xl">
+                    <div class="flex items-center gap-4 mb-6 md:mb-8">
+                        <div class="w-2 h-2 rounded-full bg-black dark:bg-zinc-100"></div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-300 dark:text-zinc-700">Profile & Trust Flows</h2>
+                    </div>
+                    <h2 class="text-3xl md:text-7xl font-medium tracking-tighter leading-[1] md:leading-[0.95]">Covers identity, security, eligibility, and verification steps that enable key actions.</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('civil-id-success')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Civil ID Success Rate</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Percentage of users who successfully complete Civil ID verification.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('auth-time')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Time to Authenticate</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Time taken from starting Civil ID to completion.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('failure-reasons')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Failure Reasons</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Reasons why Civil ID authentication fails (Biometric, Timeout, Credentials).</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('civil-id-dropoff')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Civil ID Drop-off</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Users leaving Civil ID before completion.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('forced-logout')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Forced Logout Rate</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Unexpected logout during or after Civil ID.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                </div>
+            </section>
+        
+            <section class="space-y-12 md:space-y-24">
+                <div class="max-w-5xl">
+                    <div class="flex items-center gap-4 mb-6 md:mb-8">
+                        <div class="w-2 h-2 rounded-full bg-black dark:bg-zinc-100"></div>
+                        <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-300 dark:text-zinc-700">Core User Journeys</h2>
+                    </div>
+                    <h2 class="text-3xl md:text-7xl font-medium tracking-tighter leading-[1] md:leading-[0.95]">Tracks whether users can complete critical actions across key product journeys.</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('login-journey-success')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Login Success Rate</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Full funnel from App Open to Successful Login.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('buy-device-cash')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Buy Device - Cash</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">User buys a device with full upfront payment.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('buy-device-plan')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Buy Device + Plan</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Device purchased bundled with a plan.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('extra-gbs')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Extra GBs</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Purchase additional data bundles.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('ott-subscriptions')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">OTT Subscriptions</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Subscribe to entertainment services (Netflix, OSN, etc).</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('buy-esim-new')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Buy eSIM (New Number)</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Purchase a new eSIM digitally.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                        <div class="card-hover w-full border border-zinc-100 dark:border-zinc-800 rounded-[40px] md:rounded-[56px] p-8 md:p-12 cursor-pointer group bg-white dark:bg-zinc-900 flex flex-col justify-between min-h-[360px] md:min-h-[420px] shadow-sm hover:shadow-2xl dark:shadow-black/20" 
+                             onclick="openModal('renew-prepaid-plan')">
+                            <div class="flex justify-between items-start mb-8 md:mb-12">
+                                <h3 class="text-lg md:text-xl font-bold uppercase tracking-tight leading-tight max-w-full text-black dark:text-zinc-100">Renew Prepaid Plan</h3>
+                                <svg class="w-5 h-5 md:w-6 md:h-6 text-zinc-100 dark:text-zinc-800 group-hover:text-black dark:group-hover:text-zinc-100 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="space-y-6">
+                                <p class="text-xl md:text-2xl font-light leading-snug text-zinc-400 dark:text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">Renew prepaid data or voice bundle.</p>
+                                <div class="text-[10px] uppercase font-black tracking-widest pt-4 border-t border-zinc-50 dark:border-zinc-800 text-zinc-100 dark:text-zinc-800 group-hover:text-zinc-400 dark:group-hover:text-zinc-600 group-hover:border-zinc-100 dark:group-hover:border-zinc-700 transition-colors">Framework Impact: High</div>
+                            </div>
+                        </div>
+                    
+                </div>
+            </section>
+        
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay fixed inset-0 z-[100] flex-col overflow-hidden bg-white text-black dark:bg-zinc-950 dark:text-zinc-50">
+        <div class="w-full h-full overflow-y-auto custom-scrollbar">
+            <div class="max-w-7xl mx-auto px-6 py-20 md:px-12 md:py-40 space-y-16 md:space-y-32">
+                <header class="space-y-6 md:space-y-10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-2 h-2 rounded-full bg-zinc-200 dark:bg-zinc-700"></div>
+                        <span id="modal-cat" class="text-[10px] md:text-[12px] font-black uppercase tracking-[0.4em] text-zinc-400 dark:text-zinc-600"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-5xl md:text-9xl font-medium tracking-tighter leading-[0.9] text-balance"></h3>
+                </header>
+                <div class="grid lg:grid-cols-2 gap-16 md:gap-32">
+                   <div class="space-y-6 md:space-y-10">
+                        <h4 class="text-[11px] md:text-[12px] uppercase font-black tracking-[0.3em] text-zinc-300 dark:text-zinc-700">The Metric Definition</h4>
+                        <p id="modal-desc" class="text-2xl md:text-5xl leading-tight font-light text-zinc-700 dark:text-zinc-300"></p>
+                   </div>
+                   <div class="space-y-12">
+                        <div class="space-y-6 md:space-y-10">
+                            <h4 class="text-[11px] md:text-[12px] uppercase font-black tracking-[0.3em] text-zinc-300 dark:text-zinc-700">Why It Matters for UX</h4>
+                            <p id="modal-why" class="text-xl md:text-2xl leading-relaxed font-light text-zinc-400 dark:text-zinc-500"></p>
+                        </div>
+                        <div class="space-y-6 md:space-y-10">
+                            <h4 class="text-[11px] md:text-[12px] uppercase font-black tracking-[0.3em] text-zinc-300 dark:text-zinc-700">Strategic Objective</h4>
+                            <p class="text-xl md:text-2xl leading-relaxed font-light text-zinc-400 dark:text-zinc-500">By monitoring this, designers can identify where technical friction prevents users from achieving their goals, transforming pure telemetry into actionable design insights.</p>
+                        </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+        <button onclick="closeModal()" class="absolute top-6 right-6 md:top-12 md:right-12 z-[110] p-3 md:p-4 rounded-full bg-zinc-50 dark:bg-zinc-900 text-zinc-300 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-100 shadow-xl shadow-zinc-200/40 dark:shadow-black/20 transition-all">
+            <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </div>
+
+    <footer class="max-w-7xl mx-auto px-6 md:px-12 pt-12 pb-20 md:py-32 border-t border-zinc-50 dark:border-zinc-900 flex flex-col items-center gap-10">
+        <span class="text-lg md:text-2xl font-medium tracking-tight text-zinc-300 dark:text-zinc-700 text-center max-w-xl leading-tight">
+            <span class="text-sm opacity-50 uppercase tracking-widest font-black">Latest Update: 04/2026</span><br/>This metrics combined by
+        </span>
+        <a href="https://www.linkedin.com/in/nontandesign/" target="_blank" class="group transition-transform hover:scale-105 active:scale-95">
+            
+<svg style="height: 36px; width: auto;" viewBox="0 0 122 189" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
+  <path d="M2.92321 1.25078H11.9973L30.354 27.9341L48.7108 1.25078H57.7848V55.2427H46.7291V23.2436L30.354 47.1127L13.8747 23.2436V55.2427H2.92321V1.25078Z" fill="#18906C"/>
+  <path d="M93.5262 0C109.275 0 122 12.7163 122 28.351C122 43.9857 109.275 56.5977 93.5262 56.5977C77.777 56.5977 65.0524 43.9857 65.0524 28.351C65.0524 12.7163 77.777 0 93.5262 0ZM93.5262 10.6316C83.722 10.6316 75.7953 18.5532 75.7953 28.351C75.7953 38.0445 83.722 45.9661 93.5262 45.9661C103.33 45.9661 111.257 38.0445 111.257 28.351C111.257 18.5532 103.33 10.6316 93.5262 10.6316Z" fill="#18906C"/>
+  <path d="M28.4738 66.2011C44.2231 66.2011 56.9476 78.9174 56.9476 94.5521C56.9476 110.187 44.2231 122.799 28.4738 122.799C12.7246 122.799 0 110.187 0 94.5521C0 78.9174 12.7246 66.2011 28.4738 66.2011ZM28.4738 76.8327C18.6696 76.8327 10.7429 84.7543 10.7429 94.5521C10.7429 104.246 18.6696 112.167 28.4738 112.167C38.278 112.167 46.2047 104.246 46.2047 94.5521C46.2047 84.7543 38.278 76.8327 28.4738 76.8327Z" fill="#18906C"/>
+  <path d="M90.5036 66.2011C106.253 66.2011 118.977 78.9174 118.977 94.5521C118.977 110.187 106.253 122.799 90.5036 122.799C74.7543 122.799 62.0298 110.187 62.0298 94.5521C62.0298 78.9174 74.7543 66.2011 90.5036 66.2011ZM90.5036 76.8327C80.6994 76.8327 72.7726 84.7543 72.7726 94.5521C72.7726 104.246 80.6994 112.167 90.5036 112.167C100.308 112.167 108.235 104.246 108.235 94.5521C108.235 84.7543 100.308 76.8327 90.5036 76.8327Z" fill="#18906C"/>
+  <path d="M28.4738 132.402C44.2231 132.402 56.9476 145.118 56.9476 160.753C56.9476 176.388 44.2231 189 28.4738 189C12.7246 189 0 176.388 0 160.753C0 145.118 12.7246 132.402 28.4738 132.402ZM28.4738 143.034C18.6696 143.034 10.7429 150.955 10.7429 160.753C10.7429 170.447 18.6696 178.368 28.4738 178.368C38.278 178.368 46.2047 170.447 46.2047 160.753C46.2047 150.955 38.278 143.034 28.4738 143.034Z" fill="#18906C"/>
+  <path d="M67.1649 176.701C70.6068 176.701 73.3186 179.515 73.3186 182.85C73.3186 186.29 70.6068 189 67.1649 189C63.8273 189 61.1155 186.29 61.1155 182.85C61.1155 179.515 63.8273 176.701 67.1649 176.701Z" fill="#18906C"/>
+</svg>
+        </a>
+    </footer>
+
+    <script>
+        const metrics = [{"id":"crash-rate","title":"Crash Rate","category":"Health Overview","description":"How often the app closes unexpectedly while users are using it.","whyItMatters":"Crashes immediately reduce trust and increase churn.","value":"0.12%","trend":"-0.02%","threshold":"< 0.1%"},{"id":"error-rate","title":"Error Rate","category":"Health Overview","description":"The percentage of user actions that fail (e.g., taps that return an error).","whyItMatters":"Errors stop users from completing tasks.","value":"0.85%","trend":"-0.1%","threshold":"< 1%"},{"id":"avg-load-time","title":"Average Load Time","category":"Health Overview","description":"How long screens usually take to load content after a user opens them.","whyItMatters":"Slow loading makes the app feel unreliable.","value":"1.4s","trend":"-200ms","threshold":"< 1.5s"},{"id":"availability","title":"Availability","category":"Health Overview","description":"How often the app is accessible without outages.","whyItMatters":"Downtime blocks all revenue and self-service actions.","value":"99.98%","trend":"Stable","threshold":"> 99.9%"},{"id":"dau-mau","title":"DAU / MAU","category":"Health Overview","description":"Daily active users compared with monthly active users.","whyItMatters":"Shows engagement and retention health.","value":"42.5%","trend":"+1.2%","threshold":"> 40%"},{"id":"screen-load-p90","title":"Screen Load Time","category":"UX Performance","description":"Load time experienced by the slowest 10% of users (a realistic worst case).","whyItMatters":"Highlights performance pain users actually feel.","value":"3.8s","trend":"-400ms","threshold":"< 3.0s"},{"id":"rage-clicks","title":"Rage Clicks","category":"UX Performance","description":"Repeated tapping because the screen feels unresponsive or unclear.","whyItMatters":"A strong signal of frustration and confusion.","value":"0.8%","trend":"-0.2%","threshold":"< 0.5%"},{"id":"frozen-screens","title":"Frozen Screens","category":"UX Performance","description":"Screens that stop responding for a noticeable period.","whyItMatters":"Users perceive the app as broken and abandon.","value":"0.05%","trend":"Stable","threshold":"< 0.02%"},{"id":"anr-hangs","title":"ANR (Android) App Hang","category":"UX Performance","description":"Events where the app stops responding and the system shows a warning.","whyItMatters":"Severe user impact; often leads to uninstalls.","value":"0.02%","trend":"-0.01%","threshold":"< 0.01%"},{"id":"api-errors","title":"API Errors","category":"Errors & Failures","description":"Failures when the app requests data or actions from backend services.","whyItMatters":"Breaks key features and journeys.","value":"0.15%","trend":"Stable","threshold":"< 0.1%"},{"id":"payment-failures","title":"Payment Failures","category":"Errors & Failures","description":"Transactions that do not complete successfully (declines, timeouts, errors).","whyItMatters":"Direct revenue loss and trust damage.","value":"2.1%","trend":"+0.4%","threshold":"< 1.5%"},{"id":"eligibility-errors","title":"Eligibility Errors","category":"Errors & Failures","description":"Failures during eligibility checks (rule checks, missing data, service errors).","whyItMatters":"Users feel rejected without understanding why.","value":"1.4%","trend":"-0.1%","threshold":"< 1.0%"},{"id":"device-os-errors","title":"Device / OS Errors","category":"Errors & Failures","description":"Problems affecting specific phones, OS versions, or app versions.","whyItMatters":"Enables targeted fixes instead of guessing.","value":"0.08%","trend":"Low","threshold":"< 0.05%"},{"id":"revenue-at-risk","title":"Revenue at Risk","category":"Business Impact","description":"Estimated money lost due to failed purchases or blocked journeys.","whyItMatters":"Helps prioritize fixes by financial impact.","value":"$12.4k","trend":"+8%","threshold":"< $5k"},{"id":"conversion-loss","title":"Conversion Loss","category":"Business Impact","description":"Drop in successful completions compared to normal periods.","whyItMatters":"Confirms whether an issue is harming results.","value":"4.2%","trend":"+0.5%","threshold":"< 2.0%"},{"id":"high-value-user-impact","title":"High-Value User Impact","category":"Business Impact","description":"How often high-value customers are affected by errors or slowness.","whyItMatters":"Protects key revenue segments and brand loyalty.","value":"2.1%","trend":"Stable","threshold":"< 1.0%"},{"id":"attach-rate","title":"Attach Rate","category":"Business Impact","description":"How often users add extras, bundles, or OTT subscriptions.","whyItMatters":"Measures upsell performance and offer clarity.","value":"18.4%","trend":"-1.5%","threshold":"> 22%"},{"id":"civil-id-success","title":"Civil ID Success Rate","category":"Profile & Trust Flows","description":"Percentage of users who successfully complete Civil ID verification.","whyItMatters":"Blocks or enables regulated actions.","value":"92.4%","trend":"+1.2%","threshold":"> 95%"},{"id":"auth-time","title":"Time to Authenticate","category":"Profile & Trust Flows","description":"Time taken from starting Civil ID to completion.","whyItMatters":"Slow flows increase abandonment.","value":"42s","trend":"-5s","threshold":"< 30s"},{"id":"failure-reasons","title":"Failure Reasons","category":"Profile & Trust Flows","description":"Reasons why Civil ID authentication fails (Biometric, Timeout, Credentials).","whyItMatters":"Enables fast root-cause analysis.","value":"Dist.","trend":"N/A","threshold":"Varied"},{"id":"civil-id-dropoff","title":"Civil ID Drop-off","category":"Profile & Trust Flows","description":"Users leaving Civil ID before completion.","whyItMatters":"Signals trust or UX issues.","value":"8.2%","trend":"-0.5%","threshold":"< 5%"},{"id":"forced-logout","title":"Forced Logout Rate","category":"Profile & Trust Flows","description":"Unexpected logout during or after Civil ID.","whyItMatters":"Breaks trust and forces restart.","value":"0.12%","trend":"+0.02%","threshold":"< 0.05%"},{"id":"login-journey-success","title":"Login Success Rate","category":"Core User Journeys","description":"Full funnel from App Open to Successful Login.","whyItMatters":"Key Metrics: Opens, Views, Selections, Submits, Success, Failures.","value":"88.4%","trend":"+2.1%","threshold":"> 92%"},{"id":"buy-device-cash","title":"Buy Device - Cash","category":"Core User Journeys","description":"User buys a device with full upfront payment.","whyItMatters":"Key Metrics: Conversion rate, payment failure, drop-off.","value":"12.5%","trend":"+0.8%","threshold":"> 15%"},{"id":"buy-device-plan","title":"Buy Device + Plan","category":"Core User Journeys","description":"Device purchased bundled with a plan.","whyItMatters":"Key Metrics: Step drop-off, activation success.","value":"8.2%","trend":"Stable","threshold":"> 10%"},{"id":"extra-gbs","title":"Extra GBs","category":"Core User Journeys","description":"Purchase additional data bundles.","whyItMatters":"Key Metrics: Attach rate, activation success.","value":"22.1%","trend":"+3.5%","threshold":"> 25%"},{"id":"ott-subscriptions","title":"OTT Subscriptions","category":"Core User Journeys","description":"Subscribe to entertainment services (Netflix, OSN, etc).","whyItMatters":"Key Metrics: Subscription conversion, activation success, unsubscribe rate.","value":"14.8%","trend":"+1.2%","threshold":"> 18%"},{"id":"buy-esim-new","title":"Buy eSIM (New Number)","category":"Core User Journeys","description":"Purchase a new eSIM digitally.","whyItMatters":"Key Metrics: QR delivery success, activation time.","value":"91.2%","trend":"+4.5%","threshold":"> 95%"},{"id":"renew-prepaid-plan","title":"Renew Prepaid Plan","category":"Core User Journeys","description":"Renew prepaid data or voice bundle.","whyItMatters":"Key Metrics: Renewal success.","value":"68.5%","trend":"-2.1%","threshold":"> 75%"}];
+        function openModal(id) {
+            const m = metrics.find(m => m.id === id);
+            document.getElementById('modal-cat').innerText = m.category;
+            document.getElementById('modal-title').innerText = m.title;
+            document.getElementById('modal-desc').innerText = m.description;
+            document.getElementById('modal-why').innerText = m.whyItMatters;
+            document.body.classList.add('modal-open');
+        }
+        function closeModal() {
+            document.body.classList.remove('modal-open');
+        }
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const themeLabel = document.getElementById('theme-label');
+        const html = document.documentElement;
+
+        function updateTheme(isDark) {
+            if (isDark) {
+                html.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                themeLabel.innerText = 'Dark';
+            } else {
+                html.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                themeLabel.innerText = 'Light';
+            }
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = !html.classList.contains('dark');
+            updateTheme(isDark);
+        });
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            updateTheme(true);
+        } else if (savedTheme === 'light') {
+            updateTheme(false);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            updateTheme(true);
+        }
+    </script>
+</body>
+</html>
